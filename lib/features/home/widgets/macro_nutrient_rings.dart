@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../providers/home_provider.dart';
 
 class MacroNutrientRings extends StatelessWidget {
   const MacroNutrientRings({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final homeProvider = Provider.of<HomeProvider>(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -24,9 +28,9 @@ class MacroNutrientRings extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _buildMacroRing('Carbs', 168, 224, AppTheme.carbColor),
-            _buildMacroRing('Protein', 83, 128, AppTheme.proteinColor),
-            _buildMacroRing('Fat', 70, 128, AppTheme.fatColor),
+            _buildMacroRing('Carbs', 168, homeProvider.carbsGrams, AppTheme.carbColor),
+            _buildMacroRing('Protein', 83, homeProvider.proteinGrams, AppTheme.proteinColor),
+            _buildMacroRing('Fat', 70, homeProvider.fatGrams, AppTheme.fatColor),
           ],
         ),
       ],
@@ -34,7 +38,9 @@ class MacroNutrientRings extends StatelessWidget {
   }
 
   Widget _buildMacroRing(String title, int current, int total, Color color) {
-    double progress = current / total;
+    double progress = total > 0 ? current / total : 0.0;
+    if (progress > 1.0) progress = 1.0;
+    
     return Column(
       children: [
         SizedBox(

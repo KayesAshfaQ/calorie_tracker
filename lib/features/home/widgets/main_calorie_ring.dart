@@ -1,11 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../providers/home_provider.dart';
 
 class MainCalorieRing extends StatelessWidget {
   const MainCalorieRing({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final homeProvider = Provider.of<HomeProvider>(context);
+    
+    // Mock data for eaten and burned (can be made dynamic later)
+    const int eaten = 1634;
+    const int burned = 265;
+    
+    // Target from local storage (via provider)
+    final int target = homeProvider.dailyCalories;
+    
+    // Calculate remaining
+    int left = target - eaten + burned;
+    if (left < 0) left = 0;
+    
+    // Calculate progress
+    double progress = eaten / (target + burned);
+    if (progress > 1.0) progress = 1.0;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
@@ -22,9 +41,9 @@ class MainCalorieRing extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              const Text(
-                '1634',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textDark),
+              Text(
+                '$eaten',
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textDark),
               ),
               const Text('kcal', style: TextStyle(color: AppTheme.textLight, fontSize: 12)),
             ],
@@ -38,7 +57,7 @@ class MainCalorieRing extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CircularProgressIndicator(
-                  value: 0.6,
+                  value: progress,
                   strokeWidth: 10,
                   backgroundColor: Colors.grey[200],
                   valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryGreen),
@@ -46,15 +65,15 @@ class MainCalorieRing extends StatelessWidget {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
-                      '1190',
-                      style: TextStyle(
+                    Text(
+                      '$left',
+                      style: const TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
                         color: AppTheme.textDark,
                       ),
                     ),
-                    Text(
+                    const Text(
                       'kcal left',
                       style: TextStyle(
                         color: AppTheme.textLight,
@@ -78,9 +97,9 @@ class MainCalorieRing extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              const Text(
-                '265',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textDark),
+              Text(
+                '$burned',
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textDark),
               ),
               const Text('kcal', style: TextStyle(color: AppTheme.textLight, fontSize: 12)),
             ],
