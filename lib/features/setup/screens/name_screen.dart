@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../setup_provider.dart';
 
-class NamePage extends StatelessWidget {
-  const NamePage({super.key});
+class NameScreen extends StatelessWidget {
+  const NameScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +18,7 @@ class NamePage extends StatelessWidget {
           const SizedBox(height: 32),
           const Text(
             "What's your name?",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 32),
           TextFormField(
@@ -34,7 +32,10 @@ class NamePage extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFF88C946), width: 2),
+                borderSide: const BorderSide(
+                  color: Color(0xFF88C946),
+                  width: 2,
+                ),
               ),
             ),
           ),

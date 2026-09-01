@@ -1,10 +1,11 @@
 import 'package:go_router/go_router.dart';
 
+import '../../core/services/local_storage_service.dart';
 import '../../features/home/screens/home_screen.dart';
-import '../../setup/account_setup_screen.dart';
+import '../../features/setup/account_setup_screen.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '/',
+  initialLocation: LocalStorageService.getBool('isSetupComplete') == true ? '/home' : '/',
   routes: [
     GoRoute(
       path: '/',

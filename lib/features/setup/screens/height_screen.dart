@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_ruler_picker/simple_ruler_picker.dart';
+
 import '../setup_provider.dart';
 
-class TargetWeightPage extends StatelessWidget {
-  const TargetWeightPage({super.key});
+class HeightScreen extends StatelessWidget {
+  const HeightScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,24 +18,18 @@ class TargetWeightPage extends StatelessWidget {
         children: [
           const SizedBox(height: 32),
           const Text(
-            "What's your target weight?",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            "What's your height?",
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           const Text(
-            "We will use this to calculate your daily goals.",
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
-            ),
+            "Used to calculate your BMI and daily caloric needs.",
+            style: TextStyle(fontSize: 16, color: Colors.grey),
           ),
           const SizedBox(height: 64),
           Center(
             child: Text(
-              '${provider.targetWeightKg} kg',
+              '${provider.heightCm} cm',
               style: const TextStyle(
                 fontSize: 48,
                 fontWeight: FontWeight.bold,
@@ -45,11 +40,11 @@ class TargetWeightPage extends StatelessWidget {
           const SizedBox(height: 32),
           Expanded(
             child: SimpleRulerPicker(
-              minValue: 30,
+              minValue: 100,
               maxValue: 250,
-              initialValue: provider.targetWeightKg,
+              initialValue: provider.heightCm,
               onValueChanged: (value) {
-                provider.updateTargetWeight(value);
+                provider.updateHeight(value);
               },
             ),
           ),

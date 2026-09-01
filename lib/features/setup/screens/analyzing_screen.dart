@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import '../../../core/services/local_storage_service.dart';
+import '../setup_provider.dart';
 
-class AnalyzingPage extends StatefulWidget {
-  const AnalyzingPage({super.key});
+class AnalyzingScreen extends StatefulWidget {
+  const AnalyzingScreen({super.key});
 
   @override
-  State<AnalyzingPage> createState() => _AnalyzingPageState();
+  State<AnalyzingScreen> createState() => _AnalyzingScreenState();
 }
 
-class _AnalyzingPageState extends State<AnalyzingPage> with SingleTickerProviderStateMixin {
+class _AnalyzingScreenState extends State<AnalyzingScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -23,12 +27,29 @@ class _AnalyzingPageState extends State<AnalyzingPage> with SingleTickerProvider
       ..addListener(() {
         setState(() {});
       })
-      ..addStatusListener((status) {
+      ..addStatusListener((status) async {
         if (status == AnimationStatus.completed) {
-          context.go('/home');
+          final provider = Provider.of<SetupProvider>(context, listen: false);
+          
+          await Future.wait([
+            LocalStorageService.setString('name', provider.name),
+            LocalStorageService.setString('gender', provider.gender),
+            LocalStorageService.setString('birthday', provider.birthday.toIso8601String()),
+            LocalStorageService.setInt('heightCm', provider.heightCm),
+            LocalStorageService.setInt('weightKg', provider.weightKg),
+            LocalStorageService.setInt('targetWeightKg', provider.targetWeightKg),
+            LocalStorageService.setString('goalPreference', provider.goalPreference),
+            LocalStorageService.setString('activityLevel', provider.activityLevel),
+            LocalStorageService.setString('dietType', provider.dietType),
+            LocalStorageService.setBool('isSetupComplete', true),
+          ]);
+          
+          if (mounted) {
+            context.go('/home');
+          }
         }
       });
-    
+
     _controller.forward();
   }
 
@@ -74,7 +95,9 @@ class _AnalyzingPageState extends State<AnalyzingPage> with SingleTickerProvider
               child: CircularProgressIndicator(
                 value: _animation.value,
                 backgroundColor: Colors.grey[200],
-                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF88C946)),
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  Color(0xFF88C946),
+                ),
                 strokeWidth: 12,
                 strokeCap: StrokeCap.round,
               ),
@@ -95,10 +118,7 @@ class _AnalyzingPageState extends State<AnalyzingPage> with SingleTickerProvider
           child: Text(
             "Hang tight! We're crafting a personalized plan just for you.",
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey),
           ),
         ),
         const SizedBox(height: 48),

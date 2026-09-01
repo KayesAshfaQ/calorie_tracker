@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import 'pages/name_page.dart';
-import 'pages/gender_page.dart';
-import 'pages/birthday_page.dart';
-import 'pages/height_page.dart';
-import 'pages/weight_page.dart';
-import 'pages/target_weight_page.dart';
-import 'pages/goal_page.dart';
-import 'pages/activity_level_page.dart';
-import 'pages/diet_type_page.dart';
-import 'pages/analyzing_page.dart';
+import 'screens/name_screen.dart';
+import 'screens/gender_screen.dart';
+import 'screens/birthday_screen.dart';
+import 'screens/height_screen.dart';
+import 'screens/weight_screen.dart';
+import 'screens/target_weight_screen.dart';
+import 'screens/goal_screen.dart';
+import 'screens/activity_level_screen.dart';
+import 'screens/diet_type_screen.dart';
+import 'screens/analyzing_screen.dart';
 import 'setup_provider.dart';
 
 class AccountSetupScreen extends StatefulWidget {
@@ -90,22 +90,22 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
                         });
                       },
                       children: const [
-                        NamePage(),
-                        GenderPage(),
-                        BirthdayPage(),
-                        HeightPage(),
-                        WeightPage(),
-                        TargetWeightPage(),
-                        GoalPage(),
-                        ActivityLevelPage(),
-                        DietTypePage(),
+                        NameScreen(),
+                        GenderScreen(),
+                        BirthdayScreen(),
+                        HeightScreen(),
+                        WeightScreen(),
+                        TargetWeightScreen(),
+                        GoalScreen(),
+                        ActivityLevelScreen(),
+                        DietTypeScreen(),
                       ],
                     ),
                   ),
                   _buildFooter(context),
                 ] else ...[
                   // Analyzing Page
-                  const Expanded(child: AnalyzingPage()),
+                  const Expanded(child: AnalyzingScreen()),
                 ],
               ],
             ),

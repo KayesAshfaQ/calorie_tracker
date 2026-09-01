@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:scroll_datetime_picker/scroll_datetime_picker.dart';
 import 'package:intl/intl.dart';
+
 import '../setup_provider.dart';
 
-class BirthdayPage extends StatelessWidget {
-  const BirthdayPage({super.key});
+class BirthdayScreen extends StatelessWidget {
+  const BirthdayScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,18 +20,12 @@ class BirthdayPage extends StatelessWidget {
           const SizedBox(height: 32),
           const Text(
             "When is your birthday?",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           const Text(
             "This helps us calculate your daily caloric needs.",
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey),
           ),
           const SizedBox(height: 48),
           Expanded(

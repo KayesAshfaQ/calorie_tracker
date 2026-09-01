@@ -1,4 +1,4 @@
-import 'package:calorie_tracker/setup/setup_provider.dart';
+import 'package:calorie_tracker/features/setup/setup_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,7 +7,12 @@ import 'core/theme/app_theme.dart';
 import 'features/home/providers/home_provider.dart';
 import 'features/tracker/providers/tracker_provider.dart';
 
-void main() {
+import 'core/services/local_storage_service.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocalStorageService.init();
+  
   runApp(
     MultiProvider(
       providers: [

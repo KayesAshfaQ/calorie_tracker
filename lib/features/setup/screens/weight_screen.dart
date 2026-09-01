@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_ruler_picker/simple_ruler_picker.dart';
+
 import '../setup_provider.dart';
 
-class HeightPage extends StatelessWidget {
-  const HeightPage({super.key});
+class WeightScreen extends StatelessWidget {
+  const WeightScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,24 +18,18 @@ class HeightPage extends StatelessWidget {
         children: [
           const SizedBox(height: 32),
           const Text(
-            "What's your height?",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            "What's your weight?",
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           const Text(
-            "Used to calculate your BMI and daily caloric needs.",
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
-            ),
+            "This will be your starting point.",
+            style: TextStyle(fontSize: 16, color: Colors.grey),
           ),
           const SizedBox(height: 64),
           Center(
             child: Text(
-              '${provider.heightCm} cm',
+              '${provider.weightKg} kg',
               style: const TextStyle(
                 fontSize: 48,
                 fontWeight: FontWeight.bold,
@@ -45,11 +40,11 @@ class HeightPage extends StatelessWidget {
           const SizedBox(height: 32),
           Expanded(
             child: SimpleRulerPicker(
-              minValue: 100,
+              minValue: 30,
               maxValue: 250,
-              initialValue: provider.heightCm,
+              initialValue: provider.weightKg,
               onValueChanged: (value) {
-                provider.updateHeight(value);
+                provider.updateWeight(value);
               },
             ),
           ),

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../setup_provider.dart';
 
-class ActivityLevelPage extends StatelessWidget {
-  const ActivityLevelPage({super.key});
+class ActivityLevelScreen extends StatelessWidget {
+  const ActivityLevelScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +25,7 @@ class ActivityLevelPage extends StatelessWidget {
           const SizedBox(height: 32),
           const Text(
             "What's your activity level?",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 32),
           Expanded(
@@ -36,7 +34,7 @@ class ActivityLevelPage extends StatelessWidget {
               itemBuilder: (context, index) {
                 final level = levels[index];
                 final isSelected = provider.activityLevel == level['name'];
-                
+
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16.0),
                   child: GestureDetector(
@@ -72,10 +70,7 @@ class ActivityLevelPage extends StatelessWidget {
                             ),
                           ),
                           if (isSelected)
-                            const Icon(
-                              Icons.check,
-                              color: Color(0xFF88C946),
-                            ),
+                            const Icon(Icons.check, color: Color(0xFF88C946)),
                         ],
                       ),
                     ),

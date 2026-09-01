@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../setup_provider.dart';
 
-class DietTypePage extends StatelessWidget {
-  const DietTypePage({super.key});
+class DietTypeScreen extends StatelessWidget {
+  const DietTypeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<SetupProvider>(context);
-    final diets = ['Classic', 'Vegetarian', 'Vegan', 'Keto', 'Paleo', 'Pescatarian'];
+    final diets = [
+      'Classic',
+      'Vegetarian',
+      'Vegan',
+      'Keto',
+      'Paleo',
+      'Pescatarian',
+    ];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -18,10 +26,7 @@ class DietTypePage extends StatelessWidget {
           const SizedBox(height: 32),
           const Text(
             "What's your diet type?",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 32),
           Expanded(
@@ -30,7 +35,7 @@ class DietTypePage extends StatelessWidget {
               itemBuilder: (context, index) {
                 final diet = diets[index];
                 final isSelected = provider.dietType == diet;
-                
+
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16.0),
                   child: GestureDetector(
@@ -60,10 +65,7 @@ class DietTypePage extends StatelessWidget {
                             ),
                           ),
                           if (isSelected)
-                            const Icon(
-                              Icons.check,
-                              color: Color(0xFF88C946),
-                            ),
+                            const Icon(Icons.check, color: Color(0xFF88C946)),
                         ],
                       ),
                     ),
