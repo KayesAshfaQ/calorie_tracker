@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/local_storage_service.dart';
+import '../../../core/utils/calorie_calculator.dart';
 import '../setup_provider.dart';
 
 class AnalyzingScreen extends StatefulWidget {
@@ -31,6 +32,24 @@ class _AnalyzingScreenState extends State<AnalyzingScreen>
         if (status == AnimationStatus.completed) {
           final provider = Provider.of<SetupProvider>(context, listen: false);
           
+          // Calculate user's age
+          final now = DateTime.now();
+          int age = now.year - provider.birthday.year;
+          if (now.month < provider.birthday.month || 
+              (now.month == provider.birthday.month && now.day < provider.birthday.day)) {
+            age--;
+          }
+
+          // Calculate targets
+          final targets = CalorieCalculator.calculateTargets(
+            gender: provider.gender,
+            weightKg: provider.weightKg,
+            heightCm: provider.heightCm,
+            ageYears: age,
+            activityLevel: provider.activityLevel,
+            goalPreference: provider.goalPreference,
+          );
+          
           await Future.wait([
             LocalStorageService.setString('name', provider.name),
             LocalStorageService.setString('gender', provider.gender),
@@ -41,6 +60,12 @@ class _AnalyzingScreenState extends State<AnalyzingScreen>
             LocalStorageService.setString('goalPreference', provider.goalPreference),
             LocalStorageService.setString('activityLevel', provider.activityLevel),
             LocalStorageService.setString('dietType', provider.dietType),
+            LocalStorageService.setDouble('bmr', targets.bmr),
+            LocalStorageService.setDouble('tdee', targets.tdee),
+            LocalStorageService.setInt('dailyCalories', targets.dailyCalories),
+            LocalStorageService.setInt('carbsGrams', targets.carbsGrams),
+            LocalStorageService.setInt('proteinGrams', targets.proteinGrams),
+            LocalStorageService.setInt('fatGrams', targets.fatGrams),
             LocalStorageService.setBool('isSetupComplete', true),
           ]);
           
