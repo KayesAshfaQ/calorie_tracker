@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'pages/name_page.dart';
@@ -32,21 +33,25 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
   }
 
   void _nextPage(BuildContext context) {
-    if (_currentPage < _totalPages - 1) {
-      if (_currentPage == 0) {
-        final provider = Provider.of<SetupProvider>(context, listen: false);
-        if (!provider.isNameValid) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please enter your name to continue')),
-          );
-          return;
-        }
+    if (_currentPage == 0) {
+      final provider = Provider.of<SetupProvider>(context, listen: false);
+      if (!provider.isNameValid) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please enter your name to continue')),
+        );
+        return;
       }
+    }
 
+    if (_currentPage < _totalPages - 2) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+    } else if (_currentPage == _totalPages - 2) {
+      setState(() {
+        _currentPage++;
+      });
     }
   }
 
@@ -57,7 +62,9 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      Navigator.of(context).pop();
+      if (context.canPop()) {
+        context.pop();
+      }
     }
   }
 
@@ -99,7 +106,7 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
                 ] else ...[
                   // Analyzing Page
                   const Expanded(child: AnalyzingPage()),
-                ]
+                ],
               ],
             ),
           ),
@@ -124,7 +131,9 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
               child: LinearProgressIndicator(
                 value: (_currentPage + 1) / (_totalPages - 1),
                 backgroundColor: Colors.grey[200],
-                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF88C946)),
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  Color(0xFF88C946),
+                ),
                 minHeight: 8,
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AnalyzingPage extends StatefulWidget {
   const AnalyzingPage({super.key});
@@ -24,10 +25,7 @@ class _AnalyzingPageState extends State<AnalyzingPage> with SingleTickerProvider
       })
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) {
-          // Navigate to home screen
-          // Using Navigator.popUntil for now to clear setup stack
-          // In a real app you might pushReplacement to Home
-          Navigator.of(context).popUntil((route) => route.isFirst);
+          context.go('/home');
         }
       });
     
@@ -49,7 +47,7 @@ class _AnalyzingPageState extends State<AnalyzingPage> with SingleTickerProvider
           child: IconButton(
             icon: const Icon(Icons.close),
             onPressed: () {
-              Navigator.of(context).popUntil((route) => route.isFirst);
+              context.go('/');
             },
           ),
         ),

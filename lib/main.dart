@@ -2,12 +2,9 @@ import 'package:calorie_tracker/setup/setup_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/providers/home_provider.dart';
-
-import 'package:calorie_tracker/setup/account_setup_screen.dart';
-
-import 'features/home/screens/home_screen.dart';
 import 'features/tracker/providers/tracker_provider.dart';
 
 void main() {
@@ -28,10 +25,10 @@ class CalorieTrackerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Calorie Tracker',
       theme: AppTheme.lightTheme,
-      home: const AccountSetupScreen(),
+      routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
     );
   }
