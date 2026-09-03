@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../widgets/calorie_summary_card.dart';
-import '../widgets/meal_list_card.dart';
+import '../widgets/food_entry_card.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -106,7 +106,7 @@ class HomeTab extends StatelessWidget {
                 SizedBox(height: 16),
                 CalorieSummaryCard(),
                 SizedBox(height: 16),
-                MealListCard(),
+                FoodEntryCard(),
                 SizedBox(height: 32),
               ],
             ),
