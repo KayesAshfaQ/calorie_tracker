@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
-import 'date_selector.dart';
 import 'main_calorie_ring.dart';
 import 'macro_nutrient_rings.dart';
 
@@ -24,7 +23,7 @@ class CalorieSummaryCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const DateSelector(),
+          const SizedBox(height: 8),
           const MainCalorieRing(),
           const SizedBox(height: 16),
           _buildDivider(),
@@ -47,3 +46,4 @@ class CalorieSummaryCard extends StatelessWidget {
     );
   }
 }
+
