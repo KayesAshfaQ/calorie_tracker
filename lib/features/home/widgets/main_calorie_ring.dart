@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../providers/home_provider.dart';
+import '../../tracker/providers/tracker_provider.dart';
 
 class MainCalorieRing extends StatelessWidget {
   const MainCalorieRing({super.key});
@@ -10,9 +11,10 @@ class MainCalorieRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final homeProvider = Provider.of<HomeProvider>(context);
+    final trackerProvider = Provider.of<TrackerProvider>(context);
     
-    // Mock data for eaten (will be connected to TrackerProvider meals)
-    const int eaten = 1634;
+    // Actual data for eaten from TrackerProvider
+    final int eaten = trackerProvider.totalCaloriesEaten;
     
     // Target from local storage (via provider)
     final int target = homeProvider.dailyCalories;
