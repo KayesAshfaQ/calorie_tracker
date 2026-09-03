@@ -136,13 +136,13 @@ lib/
 ### Phase 5: State & Local Storage Management
 **Objective:** Store logged meals persistently and maintain total intake state.
 
-- [ ] **Define `FoodEntry` Model (`lib/features/logging/models/food_entry.dart`)**:
+- [x] **Define `FoodEntry` Model (`lib/features/logging/models/food_entry.dart`)**:
   - JSON serialization/deserialization for `SharedPreferences`.
-- [ ] **Update `TrackerProvider`**:
+- [x] **Update `TrackerProvider`**:
   - Maintain daily meal list `List<FoodEntry>`.
   - Calculated getters: `int totalCaloriesEaten`, `double totalProtein`, `double totalCarbs`, `double totalFat`.
   - Action methods: `addMeal(FoodEntry entry)`, `deleteMeal(String id)`.
-- [ ] **Update `LocalStorageService`**:
+- [x] **Update `LocalStorageService`**:
   - Persist daily entries under date keys (`food_entries_YYYY-MM-DD`).
 
 ---

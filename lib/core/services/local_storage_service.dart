@@ -71,4 +71,16 @@ class LocalStorageService {
   static Future<bool> clear() async {
     return await _prefs?.clear() ?? false;
   }
+
+  /// Save daily food entries
+  static Future<bool> saveDailyMeals(DateTime date, List<String> entriesJson) async {
+    final dateKey = 'food_entries_${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    return await setStringList(dateKey, entriesJson);
+  }
+
+  /// Load daily food entries
+  static List<String> getDailyMeals(DateTime date) {
+    final dateKey = 'food_entries_${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    return getStringList(dateKey) ?? [];
+  }
 }

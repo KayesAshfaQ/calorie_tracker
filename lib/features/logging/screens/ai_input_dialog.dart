@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/firebase_ai_service.dart';
+import '../../tracker/providers/tracker_provider.dart';
 import '../widgets/meal_confirmation_card.dart';
 
 class AIInputDialog extends StatefulWidget {
@@ -100,6 +102,7 @@ class _AIInputDialogState extends State<AIInputDialog>
           aiData: _aiResponse!,
           onCancel: () => setState(() => _aiResponse = null),
           onConfirm: (foodEntry) {
+            context.read<TrackerProvider>().addMeal(foodEntry);
             Navigator.pop(context, foodEntry);
           },
         ),
