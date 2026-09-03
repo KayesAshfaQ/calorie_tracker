@@ -122,11 +122,11 @@ lib/
 ### Phase 4: AI Input Modal & Confirmation Card UI
 **Objective:** Provide a sleek input dialog and confirmation card before committing data to state.
 
-- [ ] **Build `AIInputDialog` (`lib/features/logging/screens/ai_input_dialog.dart`)**:
+- [x] **Build `AIInputDialog` (`lib/features/logging/screens/ai_input_dialog.dart`)**:
   - Tab 1: **Text Log** — Text field for prompt (e.g. *"A bowl of oats with milk and honey"*).
   - Tab 2: **Photo Log** — Buttons for **Take Photo (Camera)** or **Upload (Gallery)**.
   - Action: "Analyze Meal with AI" button triggers loading state.
-- [ ] **Build `MealConfirmationCard` (`lib/features/logging/widgets/meal_confirmation_card.dart`)**:
+- [x] **Build `MealConfirmationCard` (`lib/features/logging/widgets/meal_confirmation_card.dart`)**:
   - Displays parsed food name, calculated calories, protein, carbs, fat, and meal type.
   - Editable fields so user can adjust values if AI estimate needs tweaking.
   - Buttons: **"Confirm & Log Meal"** or **"Cancel"**.

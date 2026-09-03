@@ -1,5 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/services/firebase_ai_service.dart';
+import '../widgets/meal_confirmation_card.dart';
 
 class AIInputDialog extends StatefulWidget {
   const AIInputDialog({super.key});
@@ -12,6 +17,13 @@ class _AIInputDialogState extends State<AIInputDialog>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final TextEditingController _textController = TextEditingController();
+
+  final FirebaseAiService _aiService = FirebaseAiService();
+  final ImagePicker _picker = ImagePicker();
+
+  bool _isLoading = false;
+  File? _selectedImage;
+  Map<String, dynamic>? _aiResponse;
 
   final List<String> _quickSuggestions = [
     '🥣 Oatmeal with honey & banana',
@@ -33,154 +45,220 @@ class _AIInputDialogState extends State<AIInputDialog>
     super.dispose();
   }
 
+  Future<void> _analyzeMeal() async {
+    final isTextTab = _tabController.index == 0;
+
+    setState(() => _isLoading = true);
+    
+    Map<String, dynamic>? result;
+    
+    if (isTextTab) {
+      final text = _textController.text.trim();
+      if (text.isEmpty) {
+        setState(() => _isLoading = false);
+        return;
+      }
+      result = await _aiService.analyzeTextPrompt(text);
+    } else {
+      if (_selectedImage == null) {
+        setState(() => _isLoading = false);
+        return;
+      }
+      result = await _aiService.analyzeImageFile(_selectedImage!);
+    }
+
+    setState(() {
+      _isLoading = false;
+      if (result != null) {
+        _aiResponse = result;
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Failed to analyze meal. Please try again.')),
+        );
+      }
+    });
+  }
+
+  Future<void> _pickImage(ImageSource source) async {
+    final pickedFile = await _picker.pickImage(source: source);
+    if (pickedFile != null) {
+      setState(() {
+        _selectedImage = File(pickedFile.path);
+        _aiResponse = null;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
-    return Container(
-      margin: const EdgeInsets.only(top: 60),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      padding: EdgeInsets.only(
-        left: 20,
-        right: 20,
-        top: 12,
-        bottom: bottomInset + 20,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Drag Handle
-          Center(
-            child: Container(
-              width: 44,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
+    if (_aiResponse != null) {
+      return Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: MealConfirmationCard(
+          aiData: _aiResponse!,
+          onCancel: () => setState(() => _aiResponse = null),
+          onConfirm: (foodEntry) {
+            Navigator.pop(context, foodEntry);
+          },
+        ),
+      );
+    }
 
-          // Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Stack(
+      children: [
+        Container(
+          margin: const EdgeInsets.only(top: 60),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          padding: EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 12,
+            bottom: bottomInset + 20,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Log Meal with AI',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.textDark,
-                        ),
+              // Drag Handle
+              Center(
+                child: Container(
+                  width: 44,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    'Describe your meal or snap a photo',
-                    style: TextStyle(fontSize: 13, color: AppTheme.textLight),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Log Meal with AI',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textDark,
+                            ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'Describe your meal or snap a photo',
+                        style: TextStyle(fontSize: 13, color: AppTheme.textLight),
+                      ),
+                    ],
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close, color: AppTheme.textLight),
+                    onPressed: () => Navigator.pop(context),
                   ),
                 ],
               ),
-              IconButton(
-                icon: const Icon(Icons.close, color: AppTheme.textLight),
-                onPressed: () => Navigator.pop(context),
+              const SizedBox(height: 16),
+
+              // Tab Bar Switcher
+              Container(
+                height: 44,
+                decoration: BoxDecoration(
+                  color: Colors.grey[100],
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: TabBar(
+                  controller: _tabController,
+                  indicator: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  dividerColor: Colors.transparent,
+                  labelColor: AppTheme.primaryGreen,
+                  unselectedLabelColor: AppTheme.textLight,
+                  labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                  tabs: const [
+                    Tab(
+                      icon: Icon(Icons.edit_note_rounded, size: 18),
+                      text: 'Text Prompt',
+                    ),
+                    Tab(
+                      icon: Icon(Icons.camera_alt_outlined, size: 18),
+                      text: 'Meal Photo',
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Tab Views
+              SizedBox(
+                height: 210,
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildTextPromptTab(),
+                    _buildPhotoPromptTab(),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Analyze Button
+              SizedBox(
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: _isLoading ? null : _analyzeMeal,
+                  icon: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
+                  label: const Text(
+                    'Analyze Meal with AI',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primaryGreen,
+                    disabledBackgroundColor: Colors.grey.shade400,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 0,
+                  ),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-
-          // Tab Bar Switcher
-          Container(
-            height: 44,
-            decoration: BoxDecoration(
-              color: Colors.grey[100],
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: TabBar(
-              controller: _tabController,
-              indicator: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+        ),
+        if (_isLoading)
+          Positioned.fill(
+            child: Container(
+              margin: const EdgeInsets.only(top: 60),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.7),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
               ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              labelColor: AppTheme.primaryGreen,
-              unselectedLabelColor: AppTheme.textLight,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-              tabs: const [
-                Tab(
-                  icon: Icon(Icons.edit_note_rounded, size: 18),
-                  text: 'Text Prompt',
-                ),
-                Tab(
-                  icon: Icon(Icons.camera_alt_outlined, size: 18),
-                  text: 'Meal Photo',
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Tab Views
-          SizedBox(
-            height: 210,
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                _buildTextPromptTab(),
-                _buildPhotoPromptTab(),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Analyze Button
-          SizedBox(
-            height: 52,
-            child: ElevatedButton.icon(
-              onPressed: () {
-                // To be wired to FirebaseVertexAI in Phase 3 & 4
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('AI Meal parsing will connect in Phase 3!'),
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-                Navigator.pop(context);
-              },
-              icon: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
-              label: const Text(
-                'Analyze Meal with AI',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryGreen,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                elevation: 0,
+              child: const Center(
+                child: CircularProgressIndicator(color: AppTheme.primaryGreen),
               ),
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -241,15 +319,31 @@ class _AIInputDialogState extends State<AIInputDialog>
   }
 
   Widget _buildPhotoPromptTab() {
+    if (_selectedImage != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.file(_selectedImage!, fit: BoxFit.cover),
+          ),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: IconButton(
+              icon: const Icon(Icons.close, color: Colors.white),
+              style: IconButton.styleFrom(backgroundColor: Colors.black54),
+              onPressed: () => setState(() => _selectedImage = null),
+            ),
+          ),
+        ],
+      );
+    }
     return Row(
       children: [
         Expanded(
           child: InkWell(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Camera picker will connect in Phase 4')),
-              );
-            },
+            onTap: () => _pickImage(ImageSource.camera),
             borderRadius: BorderRadius.circular(16),
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 28),
@@ -281,11 +375,7 @@ class _AIInputDialogState extends State<AIInputDialog>
         const SizedBox(width: 14),
         Expanded(
           child: InkWell(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Gallery picker will connect in Phase 4')),
-              );
-            },
+            onTap: () => _pickImage(ImageSource.gallery),
             borderRadius: BorderRadius.circular(16),
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 28),
