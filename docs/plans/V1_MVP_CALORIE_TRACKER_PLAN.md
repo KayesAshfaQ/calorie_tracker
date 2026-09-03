@@ -85,11 +85,11 @@ lib/
 ### Phase 2: Navigation Redesign (3 Bottom Nav Items)
 **Objective:** Replace 5-tab navigation bar with clean 3-item navigation layout containing a center floating action button.
 
-- [ ] **Redesign `HomeScreen` (`lib/features/home/screens/home_screen.dart`)**:
+- [x] **Redesign `HomeScreen` (`lib/features/home/screens/home_screen.dart`)**:
   - Left Item: `Icons.home_rounded` (**Home**)
   - Center Item: `FloatingActionButton` / `Icons.add` (**AI Meal Log**)
   - Right Item: `Icons.settings_rounded` (**Settings**)
-- [ ] **Floating Action Button Behavior**:
+- [x] **Floating Action Button Behavior**:
   - Tapping the center button pops up `AIInputDialog` as a modal bottom sheet.
 
 ---

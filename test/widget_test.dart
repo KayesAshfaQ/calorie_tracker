@@ -1,4 +1,5 @@
 import 'package:calorie_tracker/features/home/providers/home_provider.dart';
+import 'package:calorie_tracker/features/home/screens/home_screen.dart';
 import 'package:calorie_tracker/features/home/widgets/calorie_summary_card.dart';
 import 'package:calorie_tracker/features/home/widgets/main_calorie_ring.dart';
 import 'package:flutter/material.dart';
@@ -44,6 +45,31 @@ void main() {
     expect(find.text('Burned'), findsNothing);
     expect(find.text('Activity'), findsNothing);
     expect(find.text('Walking'), findsNothing);
+  });
+
+  testWidgets('HomeScreen 3-item navigation and center FAB bottom sheet', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ChangeNotifierProvider(
+          create: (_) => HomeProvider(),
+          child: const HomeScreen(),
+        ),
+      ),
+    );
+
+    // Verify nav items
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+
+    // Tap FAB to open modal bottom sheet
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+
+    // Verify AIInputDialog is displayed
+    expect(find.text('Log Meal with AI'), findsOneWidget);
+    expect(find.text('Text Prompt'), findsOneWidget);
+    expect(find.text('Meal Photo'), findsOneWidget);
   });
 }
 
