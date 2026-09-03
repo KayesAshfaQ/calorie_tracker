@@ -97,9 +97,9 @@ lib/
 ### Phase 3: Firebase AI Integration (`firebase_vertexai`)
 **Objective:** Set up Firebase Vertex AI SDK to analyze text descriptions and food photos into structured JSON.
 
-- [ ] **Dependencies Update (`pubspec.yaml`)**:
+- [x] **Dependencies Update (`pubspec.yaml`)**:
   - Add `firebase_core: ^3.6.0` and `firebase_vertexai: ^1.3.0` (or `google_generative_ai: ^0.4.6`).
-- [ ] **Service Implementation (`lib/core/services/firebase_ai_service.dart`)**:
+- [x] **Service Implementation (`lib/core/services/firebase_ai_service.dart`)**:
   - Initialise `FirebaseVertexAI.instance.generativeModel(model: 'gemini-1.5-flash')`.
   - **Structured Response Prompt**:
     ```text
