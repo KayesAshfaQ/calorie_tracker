@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/home_provider.dart';
-import '../../tracker/screens/tracker_screen.dart';
 import 'home_tab.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -11,7 +10,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final pages = [
       const HomeTab(),
-      const TrackerScreen(),
+      const Center(child: Text('Tracker')), // Placeholder until Phase 2 nav redesign
       const Center(child: Text('Insights')), // Placeholder
       const Center(child: Text('Articles')), // Placeholder
       const Center(child: Text('Account')), // Placeholder

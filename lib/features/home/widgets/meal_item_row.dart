@@ -100,7 +100,7 @@ class MealItemRow extends StatelessWidget {
           else
             Container(
               decoration: BoxDecoration(
-                color: AppTheme.primaryGreen.withOpacity(0.8),
+                color: AppTheme.primaryGreen.withValues(alpha: 0.8),
                 shape: BoxShape.circle,
               ),
               child: IconButton(

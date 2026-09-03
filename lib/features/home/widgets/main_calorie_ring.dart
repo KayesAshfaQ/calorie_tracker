@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -10,20 +11,17 @@ class MainCalorieRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final homeProvider = Provider.of<HomeProvider>(context);
     
-    // Mock data for eaten and burned (can be made dynamic later)
+    // Mock data for eaten (will be connected to TrackerProvider meals)
     const int eaten = 1634;
-    const int burned = 265;
     
     // Target from local storage (via provider)
     final int target = homeProvider.dailyCalories;
     
     // Calculate remaining
-    int left = target - eaten + burned;
-    if (left < 0) left = 0;
+    final int remaining = math.max(0, target - eaten);
     
-    // Calculate progress
-    double progress = eaten / (target + burned);
-    if (progress > 1.0) progress = 1.0;
+    // Calculate progress ratio: Eaten / Target
+    final double progress = target > 0 ? (eaten / target).clamp(0.0, 1.0) : 0.0;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -66,7 +64,7 @@ class MainCalorieRing extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      '$left',
+                      '$remaining',
                       style: const TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
@@ -86,19 +84,19 @@ class MainCalorieRing extends StatelessWidget {
             ),
           ),
           
-          // Burned
+          // Target
           Column(
             children: [
               Row(
                 children: [
-                  const Icon(Icons.local_fire_department, size: 14, color: Colors.orange),
+                  const Icon(Icons.flag_outlined, size: 14, color: AppTheme.textLight),
                   const SizedBox(width: 4),
-                  Text('Burned', style: TextStyle(color: AppTheme.textLight, fontSize: 12)),
+                  Text('Target', style: TextStyle(color: AppTheme.textLight, fontSize: 12)),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
-                '$burned',
+                '$target',
                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textDark),
               ),
               const Text('kcal', style: TextStyle(color: AppTheme.textLight, fontSize: 12)),

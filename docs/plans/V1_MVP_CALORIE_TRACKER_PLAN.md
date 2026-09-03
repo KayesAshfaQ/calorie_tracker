@@ -72,10 +72,10 @@ lib/
 ### Phase 1: Burned Feature Removal & Domain Cleanup
 **Objective:** Strip out all burned/activity widgets, delete legacy placeholder screens, and consolidate state into `TrackerProvider`.
 
-- [ ] **Remove `ActivitySummary` Widget**: Delete `lib/features/home/widgets/activity_summary.dart`.
-- [ ] **Delete Legacy Tracker Placeholder**: Delete `lib/features/tracker/screens/tracker_screen.dart`.
-- [ ] **Update `CalorieSummaryCard`**: Remove activity section and burned divider lines.
-- [ ] **Refactor `MainCalorieRing`**:
+- [x] **Remove `ActivitySummary` Widget**: Delete `lib/features/home/widgets/activity_summary.dart`.
+- [x] **Delete Legacy Tracker Placeholder**: Delete `lib/features/tracker/screens/tracker_screen.dart`.
+- [x] **Update `CalorieSummaryCard`**: Remove activity section and burned divider lines.
+- [x] **Refactor `MainCalorieRing`**:
   - Remove `burned` metric.
   - Simplify calculation: $\text{Remaining} = \max(0, \text{Target Calories} - \text{Eaten Calories})$.
   - Progress ratio: $\frac{\text{Eaten}}{\text{Target}}$.

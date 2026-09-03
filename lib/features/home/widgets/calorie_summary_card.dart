@@ -3,7 +3,6 @@ import '../../../core/theme/app_theme.dart';
 import 'date_selector.dart';
 import 'main_calorie_ring.dart';
 import 'macro_nutrient_rings.dart';
-import 'activity_summary.dart';
 
 class CalorieSummaryCard extends StatelessWidget {
   const CalorieSummaryCard({super.key});
@@ -17,7 +16,7 @@ class CalorieSummaryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24.0),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),
@@ -31,10 +30,6 @@ class CalorieSummaryCard extends StatelessWidget {
           _buildDivider(),
           const SizedBox(height: 16),
           const MacroNutrientRings(),
-          const SizedBox(height: 16),
-          _buildDivider(),
-          const SizedBox(height: 16),
-          const ActivitySummary(),
           const SizedBox(height: 24),
         ],
       ),
